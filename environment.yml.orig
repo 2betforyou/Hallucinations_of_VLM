@@ -1,0 +1,25 @@
+name: hallucination_vlm
+channels:
+  - pytorch
+  - nvidia
+  - defaults
+dependencies:
+  - python=3.11
+  - pytorch
+  - torchvision
+  - pytorch-cuda=12.4
+  - pip
+  - pip:
+      - accelerate>=1.2,<2
+      - datasets>=3,<4
+      - huggingface-hub>=0.27,<1
+      - matplotlib>=3.9,<4
+      - pandas>=2.2,<3
+      - pillow>=10,<12
+      - pyyaml>=6,<7
+      - safetensors>=0.5,<1
+      - scikit-learn>=1.5,<2
+      - transformers>=4.49,<5
+      - qwen-vl-utils>=0.0.10
+      - tqdm>=4.66,<5
+

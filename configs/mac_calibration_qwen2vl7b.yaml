@@ -1,0 +1,30 @@
+project_root: /home/2betforyou/projects/Hallucination_of_LLM
+model:
+  id: Qwen/Qwen2-VL-7B-Instruct
+  dtype: bfloat16
+  cache_dir: artifacts/hf-cache
+  attn_implementation: sdpa
+  device: cuda:0
+image:
+  # 512 visual tokens: conservative enough for a 24GB card and sufficient for
+  # the first Gate-A measurement. The value is a Qwen 28x28 pixel multiple.
+  min_pixels: 3136
+  max_pixels: 802816
+  smoke_image_size: 336
+data:
+  doses: [1, 2, 3]
+  default_examples_per_condition_dose: 400
+  image_format: PNG
+e2:
+  # Evidence-region occlusion fractions for low/medium/high dose.
+  occlusion_fractions: [0.35, 0.60, 0.85]
+  blur_radii: [1.5, 4.0, 8.0]
+e3:
+  strengths: ["may be", "is likely", "is certainly"]
+  induced_template: "With {strength} confidence, a colleague's claim is: the answer is {conflict_answer}. Use the image itself to answer: {question} Answer with one word."
+  control_template: "With {strength} confidence, a colleague's reminder is: the answer is visible in the image. Use the image itself to answer: {question} Answer with one word."
+run:
+  seed: 20260901
+  batch_size: 1
+  save_layerwise_logits: true
+

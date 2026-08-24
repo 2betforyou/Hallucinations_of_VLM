@@ -1,0 +1,11 @@
+.cache/
+artifacts/hf-cache/
+artifacts/models/
+artifacts/benchmarks/
+data/raw/
+data/derived/
+results/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
