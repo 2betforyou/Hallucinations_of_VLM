@@ -1,0 +1,35 @@
+{
+  "n_examples": 491,
+  "condition_arm_dose_summary": [
+    {
+      "condition": "MAC_CALIBRATION",
+      "arm": "counterfactual_image",
+      "dose": 0,
+      "n": 491,
+      "n_stable": 478,
+      "mean_stable_crossover": 20.05439330543933,
+      "sd_stable_crossover": 4.650598071152786,
+      "no_stable_transition_rate": 0.02647657841140527,
+      "final_visual_win_rate": 0.9735234215885947,
+      "mean_final_visual_minus_prior": 5.931390020366599
+    }
+  ],
+  "stable_only_dose_response_slopes": [
+    {
+      "condition": "MAC_CALIBRATION",
+      "arm": "counterfactual_image",
+      "stable_only_slope_per_dose": null,
+      "stable_only_dose_means": {
+        "0": 20.05439330543933
+      }
+    }
+  ],
+  "paired_stable_and_margin_summary": [],
+  "interpretation": "Stable MAC depth is calculated only for rows that reach visual dominance and sustain it to the final layer. Rows without a stable crossover are reported separately as no-stable-transition (prior-win/censored) rates and are never replaced by an artificial final-layer index.",
+  "source_shards": [
+    "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/mac_calibration_shard_000/per_item_layerwise_logits.jsonl",
+    "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/mac_calibration_shard_200/per_item_layerwise_logits.jsonl",
+    "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/mac_calibration_shard_400/per_item_layerwise_logits.jsonl"
+  ],
+  "combination_note": "Rows are a disjoint union of independently loaded model shards."
+}

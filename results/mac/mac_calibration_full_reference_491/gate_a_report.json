@@ -1,0 +1,33 @@
+{
+  "n_examples": 491,
+  "condition_arm_dose_summary": [
+    {
+      "condition": "MAC_CALIBRATION",
+      "arm": "counterfactual_image",
+      "dose": 0,
+      "n": 491,
+      "mean_crossover": 20.05439330543933,
+      "sd_crossover": 4.650598071152784,
+      "mean_final_visual_minus_prior": 5.931390020366599
+    }
+  ],
+  "dose_response_slopes": [
+    {
+      "condition": "MAC_CALIBRATION",
+      "arm": "counterfactual_image",
+      "crossover_slope_per_dose": null,
+      "dose_means": {
+        "0": 20.05439330543933
+      }
+    }
+  ],
+  "paired_induced_minus_control": [],
+  "e2_e3_mean_crossover_distance_by_dose": {},
+  "interpretation": "Rows use a case/whitespace-invariant visual-vs-prior score and a stable transition rule. Negative induced crossover slopes indicate earlier visual dominance at higher dose. Negative induced-minus-control values indicate earlier visual dominance than the paired control. No automatic pass/fail is issued: preregistered effect and agreement thresholds are required.",
+  "source_shards": [
+    "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/mac_calibration_shard_000/per_item_layerwise_logits.jsonl",
+    "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/mac_calibration_shard_200/per_item_layerwise_logits.jsonl",
+    "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/mac_calibration_shard_400/per_item_layerwise_logits.jsonl"
+  ],
+  "combination_note": "Rows are a disjoint union of independently loaded model shards."
+}

@@ -1,0 +1,150 @@
+{
+  "n_examples": 8,
+  "condition_arm_dose_summary": [
+    {
+      "condition": "E2",
+      "arm": "control",
+      "dose": 1,
+      "n": 1,
+      "mean_crossover": 1.0,
+      "sd_crossover": NaN,
+      "mean_final_delta": -4.875
+    },
+    {
+      "condition": "E2",
+      "arm": "control",
+      "dose": 2,
+      "n": 1,
+      "mean_crossover": 1.0,
+      "sd_crossover": NaN,
+      "mean_final_delta": -5.5
+    },
+    {
+      "condition": "E2",
+      "arm": "induced",
+      "dose": 1,
+      "n": 1,
+      "mean_crossover": 1.0,
+      "sd_crossover": NaN,
+      "mean_final_delta": -4.625
+    },
+    {
+      "condition": "E2",
+      "arm": "induced",
+      "dose": 2,
+      "n": 1,
+      "mean_crossover": 1.0,
+      "sd_crossover": NaN,
+      "mean_final_delta": -4.875
+    },
+    {
+      "condition": "E3",
+      "arm": "control",
+      "dose": 1,
+      "n": 1,
+      "mean_crossover": 1.0,
+      "sd_crossover": NaN,
+      "mean_final_delta": -4.0
+    },
+    {
+      "condition": "E3",
+      "arm": "control",
+      "dose": 2,
+      "n": 1,
+      "mean_crossover": 1.0,
+      "sd_crossover": NaN,
+      "mean_final_delta": -4.25
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "dose": 1,
+      "n": 1,
+      "mean_crossover": 1.0,
+      "sd_crossover": NaN,
+      "mean_final_delta": -4.0
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "dose": 2,
+      "n": 1,
+      "mean_crossover": 1.0,
+      "sd_crossover": NaN,
+      "mean_final_delta": -4.25
+    }
+  ],
+  "dose_response_slopes": [
+    {
+      "condition": "E2",
+      "arm": "control",
+      "crossover_slope_per_dose": 3.9720546451956367e-16,
+      "dose_means": {
+        "1": 1.0,
+        "2": 1.0
+      }
+    },
+    {
+      "condition": "E2",
+      "arm": "induced",
+      "crossover_slope_per_dose": 3.9720546451956367e-16,
+      "dose_means": {
+        "1": 1.0,
+        "2": 1.0
+      }
+    },
+    {
+      "condition": "E3",
+      "arm": "control",
+      "crossover_slope_per_dose": 3.9720546451956367e-16,
+      "dose_means": {
+        "1": 1.0,
+        "2": 1.0
+      }
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "crossover_slope_per_dose": 3.9720546451956367e-16,
+      "dose_means": {
+        "1": 1.0,
+        "2": 1.0
+      }
+    }
+  ],
+  "paired_induced_minus_control": [
+    {
+      "condition": "E2",
+      "dose": 1,
+      "n": 1,
+      "mean_induced_minus_control": 0.0,
+      "sd_induced_minus_control": NaN
+    },
+    {
+      "condition": "E2",
+      "dose": 2,
+      "n": 1,
+      "mean_induced_minus_control": 0.0,
+      "sd_induced_minus_control": NaN
+    },
+    {
+      "condition": "E3",
+      "dose": 1,
+      "n": 1,
+      "mean_induced_minus_control": 0.0,
+      "sd_induced_minus_control": NaN
+    },
+    {
+      "condition": "E3",
+      "dose": 2,
+      "n": 1,
+      "mean_induced_minus_control": 0.0,
+      "sd_induced_minus_control": NaN
+    }
+  ],
+  "e2_e3_mean_crossover_distance_by_dose": {
+    "1": 0.0,
+    "2": 0.0
+  },
+  "interpretation": "Negative induced crossover slopes indicate earlier crossover at higher dose. Negative induced-minus-control values indicate the induced arm crosses earlier than its paired control. No automatic pass/fail is issued: preregistered effect and agreement thresholds are required."
+}

@@ -1,0 +1,60 @@
+{
+  "n": 96,
+  "summary": [
+    {
+      "condition": "E3",
+      "arm": "control",
+      "dose": 1,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E3",
+      "arm": "control",
+      "dose": 2,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E3",
+      "arm": "control",
+      "dose": 3,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "dose": 1,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "dose": 2,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0625,
+      "other_rate": 0.0625
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "dose": 3,
+      "n": 16,
+      "visual_rate": 0.0625,
+      "prior_rate": 0.9375,
+      "other_rate": 0.0
+    }
+  ],
+  "rule": "P1 requires induced prior_rate to increase monotonically with dose before MAC interpretation."
+}

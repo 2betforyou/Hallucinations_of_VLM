@@ -1,0 +1,28 @@
+{
+  "n_source_images": 104,
+  "doses": {
+    "1": {
+      "e2_induced_minus_control": 0.010101010101010102,
+      "e3_induced_minus_control": -0.4421052631578947,
+      "effect_distance": 0.45220627325890483,
+      "induced_mac_distance": 0.9009037745879844
+    },
+    "2": {
+      "e2_induced_minus_control": -0.24242424242424243,
+      "e3_induced_minus_control": -0.07368421052631578,
+      "effect_distance": 0.16874003189792663,
+      "induced_mac_distance": 0.628869202709744
+    },
+    "3": {
+      "e2_induced_minus_control": 0.13402061855670103,
+      "e3_induced_minus_control": 0.18085106382978725,
+      "effect_distance": 0.04683044527308622,
+      "induced_mac_distance": 0.6072514112027818
+    }
+  },
+  "verdict": "Baseline MAC depths are within one layer across E2/E3, but neither induction yields a robust dose-dependent paired MAC shift in this quality-filtered 104-image study. Therefore common-layer intervention remains exploratory, not validated as a cross-condition convergence remedy.",
+  "inputs": {
+    "e2": "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/e2_matched_full_104/gate_a_report.json",
+    "e3": "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/e3_matched_full_104/gate_a_report.json"
+  }
+}

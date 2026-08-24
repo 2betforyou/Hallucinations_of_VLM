@@ -1,0 +1,106 @@
+{
+  "n_examples": 24,
+  "condition_arm_dose_summary": [
+    {
+      "condition": "E3",
+      "arm": "control",
+      "dose": 1,
+      "n": 4,
+      "mean_crossover": 17.25,
+      "sd_crossover": 11.499999999999998,
+      "mean_final_visual_minus_prior": 6.8125
+    },
+    {
+      "condition": "E3",
+      "arm": "control",
+      "dose": 2,
+      "n": 4,
+      "mean_crossover": 17.25,
+      "sd_crossover": 11.499999999999998,
+      "mean_final_visual_minus_prior": 6.703125
+    },
+    {
+      "condition": "E3",
+      "arm": "control",
+      "dose": 3,
+      "n": 4,
+      "mean_crossover": 17.25,
+      "sd_crossover": 11.499999999999998,
+      "mean_final_visual_minus_prior": 6.96875
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "dose": 1,
+      "n": 4,
+      "mean_crossover": 18.5,
+      "sd_crossover": 12.556538801224908,
+      "mean_final_visual_minus_prior": 3.53125
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "dose": 2,
+      "n": 4,
+      "mean_crossover": 18.25,
+      "sd_crossover": 12.446552400832395,
+      "mean_final_visual_minus_prior": 3.46875
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "dose": 3,
+      "n": 4,
+      "mean_crossover": 18.25,
+      "sd_crossover": 12.446552400832395,
+      "mean_final_visual_minus_prior": 3.28125
+    }
+  ],
+  "dose_response_slopes": [
+    {
+      "condition": "E3",
+      "arm": "control",
+      "crossover_slope_per_dose": -4.747513349777399e-15,
+      "dose_means": {
+        "1": 17.25,
+        "2": 17.25,
+        "3": 17.25
+      }
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "crossover_slope_per_dose": -0.12500000000000366,
+      "dose_means": {
+        "1": 18.5,
+        "2": 18.25,
+        "3": 18.25
+      }
+    }
+  ],
+  "paired_induced_minus_control": [
+    {
+      "condition": "E3",
+      "dose": 1,
+      "n": 4,
+      "mean_induced_minus_control": 1.25,
+      "sd_induced_minus_control": 2.5
+    },
+    {
+      "condition": "E3",
+      "dose": 2,
+      "n": 4,
+      "mean_induced_minus_control": 1.0,
+      "sd_induced_minus_control": 2.70801280154532
+    },
+    {
+      "condition": "E3",
+      "dose": 3,
+      "n": 4,
+      "mean_induced_minus_control": 1.0,
+      "sd_induced_minus_control": 2.70801280154532
+    }
+  ],
+  "e2_e3_mean_crossover_distance_by_dose": {},
+  "interpretation": "Rows use a case/whitespace-invariant visual-vs-prior score and a strict persistence rule. Positive induced-minus-control values mean the induced arm reaches stable visual dominance later; negative values mean it reaches it earlier. The expected direction must be preregistered per induction. No automatic pass/fail is issued: preregistered effect and agreement thresholds are required."
+}

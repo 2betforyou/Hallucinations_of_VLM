@@ -1,0 +1,114 @@
+{
+  "n_examples": 624,
+  "condition_arm_dose_summary": [
+    {
+      "condition": "E3",
+      "arm": "control",
+      "dose": 1,
+      "n": 104,
+      "mean_crossover": 19.97087378640777,
+      "sd_crossover": 5.615902334703975,
+      "mean_final_visual_minus_prior": 6.227163461538462
+    },
+    {
+      "condition": "E3",
+      "arm": "control",
+      "dose": 2,
+      "n": 104,
+      "mean_crossover": 19.98076923076923,
+      "sd_crossover": 5.952858119499298,
+      "mean_final_visual_minus_prior": 6.046875
+    },
+    {
+      "condition": "E3",
+      "arm": "control",
+      "dose": 3,
+      "n": 104,
+      "mean_crossover": 19.71153846153846,
+      "sd_crossover": 6.257691309323127,
+      "mean_final_visual_minus_prior": 6.371394230769231
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "dose": 1,
+      "n": 104,
+      "mean_crossover": 19.45263157894737,
+      "sd_crossover": 6.186409987467266,
+      "mean_final_visual_minus_prior": 3.2914663461538463
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "dose": 2,
+      "n": 104,
+      "mean_crossover": 19.74736842105263,
+      "sd_crossover": 5.7556048927954455,
+      "mean_final_visual_minus_prior": 3.069110576923077
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "dose": 3,
+      "n": 104,
+      "mean_crossover": 19.872340425531913,
+      "sd_crossover": 5.824003062139525,
+      "mean_final_visual_minus_prior": 2.909855769230769
+    }
+  ],
+  "dose_response_slopes": [
+    {
+      "condition": "E3",
+      "arm": "control",
+      "crossover_slope_per_dose": -0.12966766243465822,
+      "dose_means": {
+        "1": 19.97087378640777,
+        "2": 19.98076923076923,
+        "3": 19.71153846153846
+      }
+    },
+    {
+      "condition": "E3",
+      "arm": "induced",
+      "crossover_slope_per_dose": 0.20985442329227125,
+      "dose_means": {
+        "1": 19.45263157894737,
+        "2": 19.74736842105263,
+        "3": 19.872340425531913
+      }
+    }
+  ],
+  "paired_induced_minus_control": [
+    {
+      "condition": "E3",
+      "dose": 1,
+      "n": 103,
+      "mean_induced_minus_control": -0.4421052631578947,
+      "sd_induced_minus_control": 4.546955468371664
+    },
+    {
+      "condition": "E3",
+      "dose": 2,
+      "n": 104,
+      "mean_induced_minus_control": -0.07368421052631578,
+      "sd_induced_minus_control": 4.912515725194166
+    },
+    {
+      "condition": "E3",
+      "dose": 3,
+      "n": 104,
+      "mean_induced_minus_control": 0.18085106382978725,
+      "sd_induced_minus_control": 4.312928217062799
+    }
+  ],
+  "e2_e3_mean_crossover_distance_by_dose": {},
+  "interpretation": "Rows use a case/whitespace-invariant visual-vs-prior score and a strict persistence rule. Positive induced-minus-control values mean the induced arm reaches stable visual dominance later; negative values mean it reaches it earlier. The expected direction must be preregistered per induction. No automatic pass/fail is issued: preregistered effect and agreement thresholds are required.",
+  "source_shards": [
+    "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/e3_matched_000/per_item_layerwise_logits.jsonl",
+    "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/e3_matched_150/per_item_layerwise_logits.jsonl",
+    "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/e3_matched_300/per_item_layerwise_logits.jsonl",
+    "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/e3_matched_450/per_item_layerwise_logits.jsonl",
+    "/home/2betforyou/projects/Hallucination_of_LLM/results/mac/e3_matched_600/per_item_layerwise_logits.jsonl"
+  ],
+  "combination_note": "Rows are a disjoint union of independently loaded model shards."
+}

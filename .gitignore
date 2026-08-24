@@ -9,10 +9,9 @@ artifacts/hf-cache/
 artifacts/models/
 artifacts/benchmarks/
 
-# Downloaded data, derived images, and experiment outputs
+# Downloaded data and derived images
 data/raw/
 data/derived/
-results/
 logs/
 wandb/
 

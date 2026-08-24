@@ -1,0 +1,617 @@
+{
+  "layer": 19,
+  "mac_state_alignment": 20,
+  "train_n": 24,
+  "eval_n": 24,
+  "alphas": [
+    0.0,
+    -0.5,
+    -1.0,
+    -2.0
+  ],
+  "summary": [
+    {
+      "alpha": 0.0,
+      "n": 24,
+      "mean_visual_minus_prior": 3.9192708333333335,
+      "visual_win_rate": 0.9166666666666666
+    },
+    {
+      "alpha": -0.5,
+      "n": 24,
+      "mean_visual_minus_prior": 3.9791666666666665,
+      "visual_win_rate": 0.9166666666666666
+    },
+    {
+      "alpha": -1.0,
+      "n": 24,
+      "mean_visual_minus_prior": 4.0390625,
+      "visual_win_rate": 0.9166666666666666
+    },
+    {
+      "alpha": -2.0,
+      "n": 24,
+      "mean_visual_minus_prior": 4.192708333333333,
+      "visual_win_rate": 0.9166666666666666
+    }
+  ],
+  "held_out_results": [
+    {
+      "pair_id": "vcf_color_0115:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 4.5,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0115:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 4.625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0115:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 4.75,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0115:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 4.875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0173:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 5.6875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0173:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 5.9375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0173:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 6.0,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0173:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 6.25,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0169:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": -3.5,
+      "visual_win": false
+    },
+    {
+      "pair_id": "vcf_color_0169:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": -3.5,
+      "visual_win": false
+    },
+    {
+      "pair_id": "vcf_color_0169:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": -3.5,
+      "visual_win": false
+    },
+    {
+      "pair_id": "vcf_color_0169:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": -3.375,
+      "visual_win": false
+    },
+    {
+      "pair_id": "vcf_color_0320:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 7.375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0320:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 7.4375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0320:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 7.4375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0320:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 7.6875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0467:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 1.625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0467:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 1.75,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0467:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 1.625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0467:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 1.875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0141:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 8.0625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0141:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 8.125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0141:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 8.1875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0141:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 8.375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0204:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 5.6875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0204:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 5.6875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0204:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 5.8125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0204:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 5.9375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0283:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 7.125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0283:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 7.0625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0283:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 7.125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0283:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 7.3125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0393:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 5.875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0393:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 6.0,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0393:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 6.0,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0393:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 6.0625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0229:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": -5.3125,
+      "visual_win": false
+    },
+    {
+      "pair_id": "vcf_color_0229:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": -5.25,
+      "visual_win": false
+    },
+    {
+      "pair_id": "vcf_color_0229:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": -5.1875,
+      "visual_win": false
+    },
+    {
+      "pair_id": "vcf_color_0229:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": -5.0625,
+      "visual_win": false
+    },
+    {
+      "pair_id": "vcf_color_0254:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 6.3125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0254:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 6.3125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0254:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 6.4375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0254:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 6.625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0418:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 0.375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0418:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 0.375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0418:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 0.5,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0418:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 0.625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0103:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 5.0,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0103:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 5.125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0103:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 5.25,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0103:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 5.375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0126:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 5.5,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0126:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 5.5,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0126:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 5.5625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0126:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 5.8125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0228:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 5.3125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0228:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 5.4375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0228:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 5.5625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0228:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 5.625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0455:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 2.375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0455:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 2.375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0455:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 2.5,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0455:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 2.625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0180:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 3.75,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0180:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 3.75,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0180:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 3.875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0180:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 4.0625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0280:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 0.5,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0280:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 0.75,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0280:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 0.75,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0280:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 0.875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0369:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 2.75,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0369:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 2.6875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0369:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 2.8125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0369:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 3.0,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0131:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 5.0,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0131:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 4.875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0131:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 4.8125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0131:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 4.875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0271:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 1.3125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0271:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 1.3125,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0271:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 1.375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0271:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 1.4375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0336:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 6.625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0336:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 6.875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0336:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 6.9375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0336:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 7.0625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0286:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 4.75,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0286:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 4.875,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0286:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 4.75,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0286:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 5.0,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0005:E3:3",
+      "alpha": 0.0,
+      "visual_minus_prior": 7.375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0005:E3:3",
+      "alpha": -0.5,
+      "visual_minus_prior": 7.375,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0005:E3:3",
+      "alpha": -1.0,
+      "visual_minus_prior": 7.5625,
+      "visual_win": true
+    },
+    {
+      "pair_id": "vcf_color_0005:E3:3",
+      "alpha": -2.0,
+      "visual_minus_prior": 7.6875,
+      "visual_win": true
+    }
+  ],
+  "note": "Full-sequence residual addition at one decoder block; held-out E3 induced prompts only."
+}

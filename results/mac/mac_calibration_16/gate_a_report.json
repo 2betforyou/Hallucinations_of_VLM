@@ -1,0 +1,27 @@
+{
+  "n_examples": 16,
+  "condition_arm_dose_summary": [
+    {
+      "condition": "MAC_CALIBRATION",
+      "arm": "counterfactual_image",
+      "dose": 0,
+      "n": 16,
+      "mean_crossover": 3.7142857142857144,
+      "sd_crossover": 4.778615367987346,
+      "mean_final_visual_minus_prior": -5.30078125
+    }
+  ],
+  "dose_response_slopes": [
+    {
+      "condition": "MAC_CALIBRATION",
+      "arm": "counterfactual_image",
+      "crossover_slope_per_dose": null,
+      "dose_means": {
+        "0": 3.7142857142857144
+      }
+    }
+  ],
+  "paired_induced_minus_control": [],
+  "e2_e3_mean_crossover_distance_by_dose": {},
+  "interpretation": "Rows use a case/whitespace-invariant visual-vs-prior score and a stable transition rule. Negative induced crossover slopes indicate earlier visual dominance at higher dose. Negative induced-minus-control values indicate earlier visual dominance than the paired control. No automatic pass/fail is issued: preregistered effect and agreement thresholds are required."
+}
