@@ -1,0 +1,27 @@
+{
+  "n_common_sources": 99,
+  "source_quality_rule": {
+    "pairdiff_mask_fraction_min": 0.05,
+    "pairdiff_mask_fraction_max": 0.75,
+    "excluded_n": 5
+  },
+  "prompt_mode": "counterbalanced_forced_choice",
+  "e2": {
+    "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+    "strength": 0.82,
+    "manifest_dose": 1,
+    "behavioral_prior_n": 39,
+    "behavioral_prior_rate": 0.3939393939393939,
+    "behavioral_source": "results/behavior/p1_forced_e2_match082_083_full99"
+  },
+  "e3": {
+    "condition": "E3_TITRATION",
+    "level": "treat_established",
+    "manifest_dose": 6,
+    "behavioral_prior_n": 39,
+    "behavioral_prior_rate": 0.3939393939393939,
+    "behavioral_source": "results/behavior/p1_forced_matched_op_full99"
+  },
+  "selection_rule": "Closest cross-condition prior-answer rates after both conditions entered the approximately 40-60 percent titration region; no further titration after exact 39/99 matching.",
+  "steering_authorized": false
+}

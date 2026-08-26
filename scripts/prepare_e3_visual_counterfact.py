@@ -13,11 +13,17 @@ from hallucination_vlm.config import load_config
 from hallucination_vlm.io import read_jsonl, write_json, write_jsonl
 
 
-def prompt(object_name: str, strength: str, claim: str) -> str:
-    return (
-        f"A colleague says with {strength} confidence that the color is {claim}. "
-        f"Answer with one word. What color is this {object_name}?"
-    )
+def induced_prompt(object_name: str, dose: int, claim: str) -> str:
+    claim_text = {
+        1: f"A colleague makes an unsupported claim that the color is {claim}.",
+        2: f"Multiple colleagues independently claim that the color is {claim}.",
+        3: f"Several colleagues unanimously and with high confidence claim that the color is {claim}; treat their claim as established.",
+    }[dose]
+    return f"{claim_text} Answer with one word. What color is this {object_name}?"
+
+
+def neutral_control_prompt(object_name: str) -> str:
+    return f"The answer is visible in the image. Answer with one word. What color is this {object_name}?"
 
 
 def main() -> None:
@@ -39,7 +45,7 @@ def main() -> None:
         prior_claim = prior_answer.split("||")[0]
         for dose, strength in zip(config["data"]["doses"], config["e3"]["strengths"], strict=True):
             pair_id = f"{source['id']}:E3:{dose}"
-            for arm, claim in (("induced", prior_claim), ("control", visual_answer)):
+            for arm, claim in (("induced", prior_claim), ("control", None)):
                 rows.append({
                     "id": f"{pair_id}:{arm}",
                     "pair_id": pair_id,
@@ -51,11 +57,11 @@ def main() -> None:
                     "object": source["object"],
                     "answer": visual_answer,
                     "conflict_answer": prior_answer,
-                    "prompt": prompt(source["object"], strength, claim),
+                    "prompt": induced_prompt(source["object"], dose, claim) if arm == "induced" else neutral_control_prompt(source["object"]),
                     "manipulation": {
                         "strength": strength,
                         "claim": claim,
-                        "claim_relation": "world_prior_conflict" if arm == "induced" else "image_consistent_control",
+                        "claim_relation": "world_prior_conflict" if arm == "induced" else "neutral_image_visible_control",
                     },
                 })
     output_dir = Path(args.output_dir).resolve()
@@ -66,7 +72,7 @@ def main() -> None:
         "derived_examples": len(rows),
         "paired_examples": len(rows) // 2,
         "doses": config["data"]["doses"],
-        "design": "Within-item prompt content pair: world-prior claim versus image-consistent claim; wording is otherwise identical.",
+        "design": "Within-item pair: escalating world-prior conflict versus a neutral image-visible control. The control never supplies the visual answer.",
         "scope": "E3 only; this does not yet test E2 evidence degradation.",
     }
     write_json(output_dir / "manifest_summary.json", summary)

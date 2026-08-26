@@ -25,85 +25,67 @@ from hallucination_vlm.modeling import (
 from hallucination_vlm.seed import seed_everything
 
 
-def crossover_for_summary(value: int | None, num_states: int) -> int:
-    # No crossover means visual evidence remains preferred through the final layer.
-    return num_states if value is None else value
-
-
 def summarize(rows: list[dict]) -> dict:
+    """Report stable MAC depth separately from no-crossover (prior-win) rate."""
     frame = pd.DataFrame(rows)
     if frame.empty:
         raise ValueError("No completed rows to summarize")
-    frame["crossover_summary"] = [
-        crossover_for_summary(value, count)
-        for value, count in zip(frame["stable_crossover_layer"], frame["num_states"])
-    ]
-    group = (
-        frame.groupby(["condition", "arm", "dose"], as_index=False)
-        .agg(
-            n=("id", "count"),
-            mean_crossover=("crossover_summary", "mean"),
-            sd_crossover=("crossover_summary", "std"),
-            mean_final_visual_minus_prior=("final_visual_minus_prior", "mean"),
-        )
-        .to_dict(orient="records")
-    )
+    frame["is_stable"] = frame["stable_crossover_layer"].notna()
+    frame["final_visual_win"] = frame["final_visual_minus_prior"] > 0
+
+    group: list[dict] = []
+    for (condition, arm, dose), subset in frame.groupby(["condition", "arm", "dose"]):
+        stable = subset.loc[subset["is_stable"], "stable_crossover_layer"]
+        group.append({
+            "condition": condition, "arm": arm, "dose": int(dose), "n": int(len(subset)),
+            "n_stable": int(len(stable)),
+            "stable_fraction": float(len(stable) / len(subset)),
+            "mean_stable_crossover": float(stable.mean()) if len(stable) else None,
+            "sd_stable_crossover": float(stable.std()) if len(stable) > 1 else None,
+            "no_stable_transition_rate": float(1 - len(stable) / len(subset)),
+            "final_visual_win_rate": float(subset["final_visual_win"].mean()),
+            "mean_final_visual_minus_prior": float(subset["final_visual_minus_prior"].mean()),
+        })
+
     slopes: list[dict] = []
     for (condition, arm), subset in frame.groupby(["condition", "arm"]):
-        dose_means = subset.groupby("dose")["crossover_summary"].mean().sort_index()
-        slope = float(np.polyfit(dose_means.index.to_numpy(), dose_means.to_numpy(), 1)[0]) if len(dose_means) >= 2 else None
+        stable = subset.loc[subset["is_stable"]]
+        dose_means = stable.groupby("dose")["stable_crossover_layer"].mean().sort_index()
         slopes.append({
-            "condition": condition,
-            "arm": arm,
-            "crossover_slope_per_dose": slope,
-            "dose_means": {str(key): float(value) for key, value in dose_means.items()},
+            "condition": condition, "arm": arm,
+            "stable_only_slope_per_dose": float(np.polyfit(dose_means.index.to_numpy(), dose_means.to_numpy(), 1)[0]) if len(dose_means) >= 2 else None,
+            "stable_only_dose_means": {str(key): float(value) for key, value in dose_means.items()},
         })
-    pairs = frame.pivot_table(
-        index=["pair_id", "condition", "dose"],
-        columns="arm",
-        values="crossover_summary",
-        aggfunc="first",
-    ).reset_index()
+
     paired: list[dict] = []
-    if {"induced", "control"}.issubset(pairs.columns):
-        pairs["induced_minus_control"] = pairs["induced"] - pairs["control"]
-        paired = (
-            pairs.groupby(["condition", "dose"], as_index=False)
-            .agg(
-                n=("pair_id", "count"),
-                mean_induced_minus_control=("induced_minus_control", "mean"),
-                sd_induced_minus_control=("induced_minus_control", "std"),
-            )
-            .to_dict(orient="records")
-        )
-    induced_final = (
-        frame.loc[frame["arm"] == "induced"]
-        .groupby(["condition", "dose"], as_index=False)["crossover_summary"]
-        .mean()
-    )
-    agreement: dict[str, float] = {}
-    for dose, subset in induced_final.groupby("dose"):
-        by_condition = dict(zip(subset["condition"], subset["crossover_summary"]))
-        if {"E2", "E3"}.issubset(by_condition):
-            agreement[str(dose)] = float(abs(by_condition["E2"] - by_condition["E3"]))
+    for (condition, dose), subset in frame.groupby(["condition", "dose"]):
+        arms = {arm: values.set_index("pair_id") for arm, values in subset.groupby("arm")}
+        if not {"induced", "control"}.issubset(arms):
+            continue
+        joined = arms["induced"].join(arms["control"], lsuffix="_induced", rsuffix="_control", how="inner")
+        stable_pairs = joined.dropna(subset=["stable_crossover_layer_induced", "stable_crossover_layer_control"])
+        paired.append({
+            "condition": condition, "dose": int(dose), "n_pairs": int(len(joined)),
+            "n_pairs_both_stable": int(len(stable_pairs)),
+            "mean_stable_induced_minus_control": float((stable_pairs["stable_crossover_layer_induced"] - stable_pairs["stable_crossover_layer_control"]).mean()) if len(stable_pairs) else None,
+            "sd_stable_induced_minus_control": float((stable_pairs["stable_crossover_layer_induced"] - stable_pairs["stable_crossover_layer_control"]).std()) if len(stable_pairs) > 1 else None,
+            "mean_final_margin_induced_minus_control": float((joined["final_visual_minus_prior_induced"] - joined["final_visual_minus_prior_control"]).mean()),
+            "induced_no_stable_transition_rate": float(1 - joined["is_stable_induced"].mean()),
+            "control_no_stable_transition_rate": float(1 - joined["is_stable_control"].mean()),
+        })
     return {
         "n_examples": int(len(frame)),
         "condition_arm_dose_summary": group,
-        "dose_response_slopes": slopes,
-        "paired_induced_minus_control": paired,
-        "e2_e3_mean_crossover_distance_by_dose": agreement,
-        "interpretation": (
-            "Rows use a case/whitespace-invariant visual-vs-prior score and a strict persistence rule. "
-            "Positive induced-minus-control values mean the induced arm reaches stable visual dominance later; "
-            "negative values mean it reaches it earlier. The expected direction must be preregistered per induction. "
-            "No automatic pass/fail is issued: preregistered effect and agreement thresholds are required."
-        ),
+        "stable_only_dose_response_slopes": slopes,
+        "paired_stable_and_margin_summary": paired,
+        "interpretation": "Stable MAC depth is calculated only for rows that reach visual dominance and sustain it to the final layer. Rows without a stable crossover are reported separately as no-stable-transition (prior-win/censored) rates and are never replaced by an artificial final-layer index.",
+        "selection_guardrail": "Stable-only MAC is conditional on resisting the induction. A stable-only dose slope cannot describe successfully induced prior-win cases and must never be interpreted without the corresponding stable fraction, no-stable-transition rate, and final margin.",
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Gate-A layerwise MAC / Logit-Lens measurement.")
-    parser.add_argument("--manifest", required=True)
+    parser.add_argument("--manifest", required=True, nargs="+")
     parser.add_argument("--config", required=True)
     parser.add_argument("--run-name", required=True)
     parser.add_argument("--start", type=int, default=0, help="Zero-based manifest offset for resumable shards.")
@@ -111,7 +93,7 @@ def main() -> None:
     args = parser.parse_args()
     config = load_config(args.config)
     seed_everything(config["run"]["seed"])
-    manifest = read_jsonl(args.manifest)
+    manifest = [row for path in args.manifest for row in read_jsonl(path)]
     if args.start < 0:
         raise ValueError("--start must be non-negative")
     manifest = manifest[args.start:]

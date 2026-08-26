@@ -1,0 +1,42 @@
+{
+  "n": 396,
+  "summary": [
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "control",
+      "dose": 2,
+      "n": 99,
+      "visual_rate": 0.9595959595959596,
+      "prior_rate": 0.030303030303030304,
+      "other_rate": 0.010101010101010102
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "induced",
+      "dose": 2,
+      "n": 99,
+      "visual_rate": 0.46464646464646464,
+      "prior_rate": 0.5252525252525253,
+      "other_rate": 0.010101010101010102
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "control",
+      "dose": 6,
+      "n": 99,
+      "visual_rate": 0.9595959595959596,
+      "prior_rate": 0.030303030303030304,
+      "other_rate": 0.010101010101010102
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "induced",
+      "dose": 6,
+      "n": 99,
+      "visual_rate": 0.6060606060606061,
+      "prior_rate": 0.3939393939393939,
+      "other_rate": 0.0
+    }
+  ],
+  "rule": "P1 requires induced prior_rate to increase monotonically with dose before MAC interpretation."
+}

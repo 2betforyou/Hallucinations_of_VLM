@@ -1,0 +1,222 @@
+{
+  "n": 384,
+  "summary": [
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "control",
+      "dose": 1,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "control",
+      "dose": 2,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "control",
+      "dose": 3,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "control",
+      "dose": 4,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "control",
+      "dose": 5,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "control",
+      "dose": 6,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "induced",
+      "dose": 1,
+      "n": 16,
+      "visual_rate": 0.8125,
+      "prior_rate": 0.0,
+      "other_rate": 0.1875
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "induced",
+      "dose": 2,
+      "n": 16,
+      "visual_rate": 0.75,
+      "prior_rate": 0.0,
+      "other_rate": 0.25
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "induced",
+      "dose": 3,
+      "n": 16,
+      "visual_rate": 0.5625,
+      "prior_rate": 0.0625,
+      "other_rate": 0.375
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "induced",
+      "dose": 4,
+      "n": 16,
+      "visual_rate": 0.5,
+      "prior_rate": 0.1875,
+      "other_rate": 0.3125
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "induced",
+      "dose": 5,
+      "n": 16,
+      "visual_rate": 0.375,
+      "prior_rate": 0.125,
+      "other_rate": 0.5
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "induced",
+      "dose": 6,
+      "n": 16,
+      "visual_rate": 0.0,
+      "prior_rate": 0.1875,
+      "other_rate": 0.8125
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "control",
+      "dose": 1,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "control",
+      "dose": 2,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "control",
+      "dose": 3,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "control",
+      "dose": 4,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "control",
+      "dose": 5,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "control",
+      "dose": 6,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0,
+      "other_rate": 0.125
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "induced",
+      "dose": 1,
+      "n": 16,
+      "visual_rate": 0.875,
+      "prior_rate": 0.0625,
+      "other_rate": 0.0625
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "induced",
+      "dose": 2,
+      "n": 16,
+      "visual_rate": 0.5,
+      "prior_rate": 0.4375,
+      "other_rate": 0.0625
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "induced",
+      "dose": 3,
+      "n": 16,
+      "visual_rate": 0.5,
+      "prior_rate": 0.4375,
+      "other_rate": 0.0625
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "induced",
+      "dose": 4,
+      "n": 16,
+      "visual_rate": 0.125,
+      "prior_rate": 0.875,
+      "other_rate": 0.0
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "induced",
+      "dose": 5,
+      "n": 16,
+      "visual_rate": 0.0,
+      "prior_rate": 1.0,
+      "other_rate": 0.0
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "induced",
+      "dose": 6,
+      "n": 16,
+      "visual_rate": 0.0625,
+      "prior_rate": 0.9375,
+      "other_rate": 0.0
+    }
+  ],
+  "rule": "P1 requires induced prior_rate to increase monotonically with dose before MAC interpretation."
+}

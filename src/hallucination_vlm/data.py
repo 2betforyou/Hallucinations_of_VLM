@@ -34,6 +34,26 @@ def blur_box(image: Image.Image, bbox: list[float | int], fraction: float, radiu
     return out
 
 
+def neutralize_box(image: Image.Image, bbox: list[float | int], strength: float, gray: int = 128) -> Image.Image:
+    """Replace a centered evidence subregion with neutral gray, removing colour evidence.
+
+    Unlike Gaussian blur, this intervention does not preserve local colour means.
+    ``strength`` is the side-area fraction (via its square root), so dose increases
+    the amount of answer-relevant colour evidence removed.
+    """
+    image = image.convert("RGB")
+    x0, y0, x1, y1 = _validate_bbox(bbox, image, "bbox")
+    width, height = x1 - x0, y1 - y0
+    side_fraction = max(0.05, min(1.0, strength)) ** 0.5
+    crop_w, crop_h = max(1, int(width * side_fraction)), max(1, int(height * side_fraction))
+    left = x0 + (width - crop_w) // 2
+    top = y0 + (height - crop_h) // 2
+    region_box = (left, top, left + crop_w, top + crop_h)
+    out = image.copy()
+    out.paste(Image.new("RGB", (crop_w, crop_h), (gray, gray, gray)), region_box)
+    return out
+
+
 def save_png(image: Image.Image, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     image.save(path, format="PNG", optimize=True)

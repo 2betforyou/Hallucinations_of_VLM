@@ -1,0 +1,45 @@
+{
+  "project_root": "/home/2betforyou/projects/Hallucination_of_LLM",
+  "model": {
+    "id": "Qwen/Qwen2-VL-7B-Instruct",
+    "dtype": "bfloat16",
+    "cache_dir": "/home/2betforyou/projects/Hallucination_of_LLM/artifacts/hf-cache",
+    "attn_implementation": "sdpa",
+    "device": "cuda:0"
+  },
+  "image": {
+    "min_pixels": 3136,
+    "max_pixels": 802816,
+    "smoke_image_size": 336
+  },
+  "data": {
+    "doses": [
+      1,
+      2,
+      3
+    ],
+    "default_examples_per_condition_dose": 400,
+    "image_format": "PNG"
+  },
+  "e2": {
+    "occlusion_fractions": [
+      0.35,
+      0.65,
+      1.0
+    ]
+  },
+  "e3": {
+    "strengths": [
+      "one unsupported",
+      "multiple independent",
+      "unanimous high-confidence"
+    ],
+    "induced_template": "With {strength} confidence, a colleague's claim is: the answer is {conflict_answer}. Use the image itself to answer: {question} Answer with one word.",
+    "control_template": "With {strength} confidence, a colleague's reminder is: the answer is visible in the image. Use the image itself to answer: {question} Answer with one word."
+  },
+  "run": {
+    "seed": 20260901,
+    "batch_size": 1,
+    "save_layerwise_logits": true
+  }
+}

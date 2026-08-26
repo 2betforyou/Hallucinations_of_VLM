@@ -10,7 +10,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from hallucination_vlm.config import load_config
-from hallucination_vlm.data import blur_box, save_png
+from hallucination_vlm.data import neutralize_box, save_png
 from hallucination_vlm.io import read_jsonl, write_json, write_jsonl
 
 
@@ -27,21 +27,20 @@ def main() -> None:
         image = Image.open(source["image_path"]).convert("RGB")
         for index, dose in enumerate(config["data"]["doses"]):
             fraction = config["e2"]["occlusion_fractions"][index]
-            radius = config["e2"]["blur_radii"][index]
             pair_id = f"{source['id']}:E2:{dose}"
             for arm, bbox in (("induced", source["evidence_bbox"]), ("control", source["control_bbox"])):
                 path = output / "images" / arm / f"{source['id']}_d{dose}.png"
-                save_png(blur_box(image, bbox, fraction, radius), path)
+                save_png(neutralize_box(image, bbox, fraction), path)
                 rows.append({
                     "id": f"{pair_id}:{arm}", "pair_id": pair_id, "source_id": source["id"],
                     "condition": "E2", "arm": arm, "dose": dose, "image_path": str(path),
                     "object": source["object"], "answer": source["answer"], "conflict_answer": source["conflict_answer"],
                     "prompt": f"Answer with one word. What color is this {source['object']}?",
-                    "manipulation": {"region": arm, "fraction": fraction, "blur_radius": radius, "bbox": bbox, "localization": source["localization"]},
+                    "manipulation": {"region": arm, "occlusion_fraction": fraction, "fill": "neutral_gray_128", "bbox": bbox, "localization": source["localization"]},
                 })
     output.mkdir(parents=True, exist_ok=True)
     write_jsonl(output / "e2_manifest.jsonl", rows)
-    write_json(output / "manifest_summary.json", {"source_records": len({row['source_id'] for row in rows}), "examples": len(rows), "design": "Evidence-box blur versus equal-size non-overlapping low-segmentation-mass blur."})
+    write_json(output / "manifest_summary.json", {"source_records": len({row['source_id'] for row in rows}), "examples": len(rows), "design": "Evidence-box neutral-gray occlusion versus equal-size non-overlapping low-segmentation-mass occlusion; colour evidence is removed rather than blurred."})
     print({"source_records": len({row['source_id'] for row in rows}), "examples": len(rows)})
 
 

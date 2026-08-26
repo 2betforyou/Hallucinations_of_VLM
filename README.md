@@ -97,12 +97,33 @@ The merged report is at
 `results/mac/mac_calibration_full_reference_491/gate_a_report.json`. The three
 shards are retained to make the execution resilient to short-lived server jobs.
 
-## Current Gate-A status
+## Corrected Gate-A result
 
-- Calibration: complete (491 Visual-Counterfact Color items).
-- E3 prompt conflict: matched wording generator is ready; its first 16-source
-  engineering pilot is recorded in `results/mac/e3_pilot_shard_000/`. It is not
-  a statistical result or a cross-condition claim.
-- E2 evidence degradation: pending. It requires object-local evidence masks or
-  boxes, so it remains separate from the color calibration rather than being
-  replaced by an arbitrary global blur.
+The earlier blur/answer-supplying-control runs are superseded and retained only
+as engineering history. The corrected pilot localizes the recoloured object by
+the aligned original/counterfactual pixel difference, removes chroma while
+preserving shape and luminance, and uses the same counterbalanced forced-choice
+colour question in E2 and E3. Five globally changed image pairs were excluded
+by a mask-area rule fixed before the corrected behavioral and MAC outcomes were
+read, leaving 99 common sources.
+
+P1 selected E2 desaturation 0.82 and the final E3 conflict wording. Both produce
+39/99 prior answers (39.39%), while both controls produce 3/99 (3.03%). At this
+matched operating point, the paired final visual-minus-prior margin falls by
+3.902 in E2 and 3.915 in E3. Their difference is -0.013 with a paired bootstrap
+95% CI of [-0.593, 0.581]. Induced no-stable-transition rates are 42.42% and
+47.47%, respectively.
+
+Stable MAC is conditional on resisting induction. Among the 41 sources stable
+in both arms of both conditions, E2 moves MAC by +1.24 layers and E3 by +4.17
+layers. The E3-minus-E2 shift difference is +2.93 layers with a bootstrap 95%
+CI of [1.59, 4.61]. Thus the location-based common-shift criterion is not
+supported, although final-margin attenuation is strikingly similar. Steering
+remains stopped. See `results/GATE_A_CORRECTED_REPORT.md` and
+`results/mac/gate_a_corrected_matched_op_full99/`.
+
+This remains a pilot rather than a publication-ready causal estimate. E2 uses
+an identity/sham control rather than an equal-strength irrelevant-region
+desaturation, and forced choice changes the task from the calibration's
+open-ended question. Those limitations must be fixed or explicitly accepted in
+any follow-up.

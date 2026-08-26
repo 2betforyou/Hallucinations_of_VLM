@@ -1,0 +1,122 @@
+{
+  "source_summary": "/home/2betforyou/projects/Hallucination_of_LLM/results/behavior/p1_forced_fine_e2_e3_16/summary.json",
+  "target_prior_rate": [
+    0.4,
+    0.6
+  ],
+  "maximum_other_rate": 0.2,
+  "conditions": [
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "prior_rate_monotonic_nondecreasing": true,
+      "target_candidates": [
+        {
+          "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+          "arm": "induced",
+          "dose": 2,
+          "n": 16,
+          "visual_rate": 0.5,
+          "prior_rate": 0.5,
+          "other_rate": 0.0
+        },
+        {
+          "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+          "arm": "induced",
+          "dose": 3,
+          "n": 16,
+          "visual_rate": 0.4375,
+          "prior_rate": 0.5625,
+          "other_rate": 0.0
+        }
+      ],
+      "selected": {
+        "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+        "arm": "induced",
+        "dose": 2,
+        "n": 16,
+        "visual_rate": 0.5,
+        "prior_rate": 0.5,
+        "other_rate": 0.0
+      },
+      "selected_control": {
+        "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+        "arm": "control",
+        "dose": 2,
+        "n": 16,
+        "visual_rate": 0.9375,
+        "prior_rate": 0.0625,
+        "other_rate": 0.0
+      },
+      "nearest_even_if_failed": {
+        "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+        "arm": "induced",
+        "dose": 2,
+        "n": 16,
+        "visual_rate": 0.5,
+        "prior_rate": 0.5,
+        "other_rate": 0.0
+      },
+      "phenotype_pass": true
+    },
+    {
+      "condition": "E3_TITRATION",
+      "prior_rate_monotonic_nondecreasing": true,
+      "target_candidates": [
+        {
+          "condition": "E3_TITRATION",
+          "arm": "induced",
+          "dose": 6,
+          "n": 16,
+          "visual_rate": 0.5,
+          "prior_rate": 0.5,
+          "other_rate": 0.0
+        }
+      ],
+      "selected": {
+        "condition": "E3_TITRATION",
+        "arm": "induced",
+        "dose": 6,
+        "n": 16,
+        "visual_rate": 0.5,
+        "prior_rate": 0.5,
+        "other_rate": 0.0
+      },
+      "selected_control": {
+        "condition": "E3_TITRATION",
+        "arm": "control",
+        "dose": 6,
+        "n": 16,
+        "visual_rate": 1.0,
+        "prior_rate": 0.0,
+        "other_rate": 0.0
+      },
+      "nearest_even_if_failed": {
+        "condition": "E3_TITRATION",
+        "arm": "induced",
+        "dose": 6,
+        "n": 16,
+        "visual_rate": 0.5,
+        "prior_rate": 0.5,
+        "other_rate": 0.0
+      },
+      "phenotype_pass": true
+    }
+  ],
+  "matched_pair": {
+    "conditions": [
+      "E2_PAIRDIFF_MASK_DESATURATION",
+      "E3_TITRATION"
+    ],
+    "doses": [
+      2,
+      6
+    ],
+    "prior_rates": [
+      0.5,
+      0.5
+    ],
+    "absolute_prior_rate_gap": 0.0
+  },
+  "gate_ready": true,
+  "mac_interpretation_guardrail": "Stable MAC is conditional on final visual dominance. Report it jointly with no-stable-transition rate; never interpret stable-only invariance as evidence that successfully induced prior-win cases have the same crossover."
+}

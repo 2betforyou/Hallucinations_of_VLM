@@ -1,0 +1,92 @@
+{
+  "n_sources": 99,
+  "conditions": {
+    "E2_PAIRDIFF_MASK_DESATURATION": {
+      "n_sources": 99,
+      "control_no_stable_transition_rate": 0.030303030303030276,
+      "induced_no_stable_transition_rate": 0.4242424242424242,
+      "paired_final_margin_delta": {
+        "n": 99,
+        "mean": -3.9021464646464645,
+        "bootstrap_ci95": [
+          -4.462752525252525,
+          -3.346590909090909
+        ]
+      },
+      "paired_stable_mac_delta_conditional_on_both_stable": {
+        "n": 56,
+        "mean": 1.3928571428571428,
+        "bootstrap_ci95": [
+          0.8928571428571429,
+          1.9464285714285714
+        ]
+      }
+    },
+    "E3_TITRATION": {
+      "n_sources": 99,
+      "control_no_stable_transition_rate": 0.030303030303030276,
+      "induced_no_stable_transition_rate": 0.4747474747474747,
+      "paired_final_margin_delta": {
+        "n": 99,
+        "mean": -3.914772727272727,
+        "bootstrap_ci95": [
+          -4.128172348484848,
+          -3.7001262626262625
+        ]
+      },
+      "paired_stable_mac_delta_conditional_on_both_stable": {
+        "n": 52,
+        "mean": 4.211538461538462,
+        "bootstrap_ci95": [
+          3.0384615384615383,
+          5.615865384615377
+        ]
+      }
+    }
+  },
+  "cross_condition": {
+    "paired_final_margin_effect_difference_e3_minus_e2": {
+      "n": 99,
+      "mean": -0.012626262626262626,
+      "bootstrap_ci95": [
+        -0.5934501262626263,
+        0.5814393939393939
+      ]
+    },
+    "paired_induced_censoring_difference_e3_minus_e2": {
+      "n": 99,
+      "mean": 0.050505050505050504,
+      "bootstrap_ci95": [
+        -0.050505050505050504,
+        0.15151515151515152
+      ]
+    },
+    "all_four_stable_n": 41,
+    "all_four_stable_e2_mac_shift": {
+      "n": 41,
+      "mean": 1.2439024390243902,
+      "bootstrap_ci95": [
+        0.7073170731707317,
+        1.853658536585366
+      ]
+    },
+    "all_four_stable_e3_mac_shift": {
+      "n": 41,
+      "mean": 4.170731707317073,
+      "bootstrap_ci95": [
+        3.0,
+        5.634146341463414
+      ]
+    },
+    "all_four_stable_mac_shift_difference_e3_minus_e2": {
+      "n": 41,
+      "mean": 2.926829268292683,
+      "bootstrap_ci95": [
+        1.5853658536585367,
+        4.609756097560975
+      ]
+    }
+  },
+  "estimand_warning": "Stable MAC effects condition on resistance to induction. The all-four-stable comparison removes changing membership across conditions but still describes resistant items only.",
+  "gate_interpretation": "Final-margin attenuation and censoring are similar at the behaviorally matched operating point, but equality of the conditional stable-MAC shift requires a prespecified equivalence margin; a CI excluding zero for the E3-minus-E2 shift difference is evidence against a common shift magnitude."
+}

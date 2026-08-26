@@ -18,6 +18,8 @@ wandb/
 # Python and notebook byproducts
 __pycache__/
 *.py[cod]
+*.egg-info/
+*.orig
 .pytest_cache/
 .ipynb_checkpoints/
 

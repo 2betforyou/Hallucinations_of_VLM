@@ -1,0 +1,117 @@
+{
+  "n_examples": 396,
+  "condition_arm_dose_summary": [
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "control",
+      "dose": 1,
+      "n": 99,
+      "n_stable": 96,
+      "stable_fraction": 0.9696969696969697,
+      "mean_stable_crossover": 20.979166666666668,
+      "sd_stable_crossover": 4.147235392826018,
+      "no_stable_transition_rate": 0.030303030303030276,
+      "final_visual_win_rate": 0.9696969696969697,
+      "mean_final_visual_minus_prior": 4.61489898989899
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "induced",
+      "dose": 1,
+      "n": 99,
+      "n_stable": 57,
+      "stable_fraction": 0.5757575757575758,
+      "mean_stable_crossover": 22.666666666666668,
+      "sd_stable_crossover": 3.983597321397786,
+      "no_stable_transition_rate": 0.4242424242424242,
+      "final_visual_win_rate": 0.5757575757575758,
+      "mean_final_visual_minus_prior": 0.7127525252525253
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "control",
+      "dose": 6,
+      "n": 99,
+      "n_stable": 96,
+      "stable_fraction": 0.9696969696969697,
+      "mean_stable_crossover": 21.03125,
+      "sd_stable_crossover": 4.680200456795571,
+      "no_stable_transition_rate": 0.030303030303030276,
+      "final_visual_win_rate": 0.9696969696969697,
+      "mean_final_visual_minus_prior": 3.984848484848485
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "induced",
+      "dose": 6,
+      "n": 99,
+      "n_stable": 52,
+      "stable_fraction": 0.5252525252525253,
+      "mean_stable_crossover": 24.923076923076923,
+      "sd_stable_crossover": 3.130157885175072,
+      "no_stable_transition_rate": 0.4747474747474747,
+      "final_visual_win_rate": 0.5252525252525253,
+      "mean_final_visual_minus_prior": 0.07007575757575757
+    }
+  ],
+  "stable_only_dose_response_slopes": [
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "control",
+      "stable_only_slope_per_dose": null,
+      "stable_only_dose_means": {
+        "1": 20.979166666666668
+      }
+    },
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "arm": "induced",
+      "stable_only_slope_per_dose": null,
+      "stable_only_dose_means": {
+        "1": 22.666666666666668
+      }
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "control",
+      "stable_only_slope_per_dose": null,
+      "stable_only_dose_means": {
+        "6": 21.03125
+      }
+    },
+    {
+      "condition": "E3_TITRATION",
+      "arm": "induced",
+      "stable_only_slope_per_dose": null,
+      "stable_only_dose_means": {
+        "6": 24.923076923076923
+      }
+    }
+  ],
+  "paired_stable_and_margin_summary": [
+    {
+      "condition": "E2_PAIRDIFF_MASK_DESATURATION",
+      "dose": 1,
+      "n_pairs": 99,
+      "n_pairs_both_stable": 56,
+      "mean_stable_induced_minus_control": 1.3928571428571428,
+      "sd_stable_induced_minus_control": 2.0242041886634357,
+      "mean_final_margin_induced_minus_control": -3.9021464646464645,
+      "induced_no_stable_transition_rate": 0.4242424242424242,
+      "control_no_stable_transition_rate": 0.030303030303030276
+    },
+    {
+      "condition": "E3_TITRATION",
+      "dose": 6,
+      "n_pairs": 99,
+      "n_pairs_both_stable": 52,
+      "mean_stable_induced_minus_control": 4.211538461538462,
+      "sd_stable_induced_minus_control": 4.835881161312263,
+      "mean_final_margin_induced_minus_control": -3.914772727272727,
+      "induced_no_stable_transition_rate": 0.4747474747474747,
+      "control_no_stable_transition_rate": 0.030303030303030276
+    }
+  ],
+  "interpretation": "Stable MAC depth is calculated only for rows that reach visual dominance and sustain it to the final layer. Rows without a stable crossover are reported separately as no-stable-transition (prior-win/censored) rates and are never replaced by an artificial final-layer index.",
+  "selection_guardrail": "Stable-only MAC is conditional on resisting the induction. A stable-only dose slope cannot describe successfully induced prior-win cases and must never be interpreted without the corresponding stable fraction, no-stable-transition rate, and final margin."
+}
